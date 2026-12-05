@@ -1,104 +1,123 @@
 class Plant:
-    def __init__(self, name, height, age):
+    def __init__(self, name: str, height: float, age_days: int) -> None:
         self.name = name
-        self._height = round(height, 1)
-        self._age = age
-        self.total_growth = 0
+        self._height = 0.0
+        self._age_days = 0
+        self.grow_rate = 0.8
+        if self._is_valid_height(height):
+            self._height = height
+        if self._is_valid_age(age_days):
+            self._age_days = age_days
 
-    def set_height(self, height):
+    def _is_valid_height(self, height: float) -> bool:
         if height < 0:
-            print(f"{self.name}: Error, height can't be nagative")
-            print("Height update rejected")
-        else:
-            self._height = round(height, 1)
-            print(f"Height updated: {self._height}cm")
+            print(f"{self.name}: Error, height can't be negative")
+            return False
+        return True
 
-    def get_height(self):
+    def _is_valid_age(self, age_days: int) -> bool:
+        if age_days < 0:
+            print(f"{self.name}: Error, age can't be negative")
+            return False
+        return True
+
+    def set_height(self, height: float) -> None:
+        if self._is_valid_height(height):
+            self._height = height
+            print(f"Height updated: {self._height:.1f}cm")
+        else:
+            print("Height update rejected")
+
+    def set_age(self, age_days: int) -> None:
+        if self._is_valid_age(age_days):
+            self._age_days = age_days
+            print(f"Age updated: {self._age_days} days")
+        else:
+            print("Age update rejected")
+
+    def get_height(self) -> float:
         return self._height
 
-    def set_age(self, age):
-        if age < 0:
-            print(f"{self.name}: Error, age can't be negative")
-            print("Age update rejected")
-        else:
-            self._age = age
-            print(f"Age updated: {self._age} days")
+    def get_age(self) -> int:
+        return self._age_days
 
-    def get_age(self):
-        return self._age
+    def show(self) -> None:
+        print(f"{self.name}: {self._height:.1f}cm, {self._age_days} days old")
 
-    def show(self):
-        print(f"{self.name}: {self._height:.1f}cm, {self._age} days old")
+    def grow(self) -> None:
+        self._height += self.grow_rate
 
-    def grow(self):
-        self._height += 2.1
-        self.total_growth += 2.1
-
-    def age(self):
-        self._age += 1
+    def age(self, days: int = 1) -> None:
+        self._age_days += days
 
 
 class Flower(Plant):
-    def __init__(self, name, height, age, color):
+    def __init__(self, name: str, height: float, age: int, color: str) -> None:
         super().__init__(name, height, age)
         self.color = color
-        self.bloomed = 0
+        self.bloomed = False
 
-    def bloom(self):
-        if self.bloomed == 1:
+    def bloom(self) -> None:
+        self.bloomed = True
+
+    def show(self) -> None:
+        super().show()
+        print(f" Color: {self.color}")
+        if self.bloomed is True:
             print(f" {self.name} is blooming beautifully!")
         else:
             print(f" {self.name} has not bloomed yet")
-            self.bloomed = 1
-
-    def show(self):
-        super().show()
-        print(f" Color: {self.color}")
 
 
 class Tree(Plant):
-    def __init__(self, name, height, age, trunk_diameter):
+    def __init__(
+        self, name: str, height: float, age: int, trunk_diameter: float
+    ) -> None:
         super().__init__(name, height, age)
         self.trunk_diameter = trunk_diameter
 
-    def produce_shade(self):
+    def produce_shade(self) -> None:
         print(f"Tree {self.name} now produces a shade of "
-              f"{self._height}cm long and {self.trunk_diameter}cm wide")
+              f"{self._height}cm long and {self.trunk_diameter}cm wide.")
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self.trunk_diameter}cm")
 
 
 class Vegetable(Plant):
-    def __init__(self, name, height, age, harvest_season, nutritional_value):
+    def __init__(
+        self, name: str, height: float, age: int, harvest_season: str
+    ) -> None:
         super().__init__(name, height, age)
         self.harvest_season = harvest_season
-        self.nutritional_value = nutritional_value
+        self.nutritional_value = 0
 
-    def show(self):
+    def grow(self) -> None:
+        super().grow()
+        self.nutritional_value += 1
+
+    def age(self, days: int) -> None:
+        super().age()
+        self.nutritional_value += 
+
+    def show(self) -> None:
         super().show()
         print(f" Harvest season: {self.harvest_season}")
         print(f" Nutritional value: {self.nutritional_value}")
 
-    def grow_and_age(self):
-        self.grow()
-        self.age()
-        self.nutritional_value += 1
 
-
-def ft_plant_types():
+def ft_plant_types() -> None:
     flower = Flower("Rose", 15.0, 10, "red")
     tree = Tree("Oak", 200.0, 365, 5.0)
-    vegetable = Vegetable("Tomato", 5.0, 10, "April", 0)
+    vegetable = Vegetable("Tomato", 5.0, 10, "April")
 
     print("=== Garden Plant Types ===")
     print("=== Flower")
     flower.show()
-    flower.bloom()
     print("[asking the rose to bloom]")
-    flower.show()
     flower.bloom()
+    flower.show()
     print()
 
     print("=== Tree")
@@ -110,8 +129,8 @@ def ft_plant_types():
     print("=== Vegetable")
     vegetable.show()
     print("[make tomato grow and age for 20 days]")
-    for day in range(20):
-        vegetable.grow_and_age()
+    vegetable.grow()
+    vegetable.age(20)
     vegetable.show()
 
 

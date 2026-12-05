@@ -1,5 +1,4 @@
-def ft_garden_intro():
-    """Display basic information about a single plant."""
+def ft_garden_intro() -> None:
     name = "Rose"
     height = 25
     age = 30
