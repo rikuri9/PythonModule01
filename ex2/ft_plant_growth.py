@@ -26,7 +26,7 @@ def ft_plant_growth() -> None:
         rose.age()
         print(f"=== Day {day} ===")
         rose.show()
-    print(f"Growth this week: {(rose.height - initial_height):.1f}cm")
+    print(f"Growth this week: {round((rose.height - initial_height), 1)}cm")
 
 
 if __name__ == "__main__":

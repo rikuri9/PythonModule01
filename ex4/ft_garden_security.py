@@ -24,7 +24,7 @@ class Plant:
     def set_height(self, height: float) -> None:
         if self._is_valid_height(height):
             self._height = height
-            print(f"Height updated: {self._height:.1f}cm")
+            print(f"Height updated: {self._height:.0f}cm")
         else:
             print("Height update rejected")
 
@@ -59,7 +59,7 @@ def ft_garden_security():
     rose.show()
     print()
 
-    rose.set_height(25)
+    rose.set_height(25.0)
     rose.set_age(30)
     print()
 
