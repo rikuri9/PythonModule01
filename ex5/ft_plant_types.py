@@ -54,7 +54,9 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: float, age_days: int, color: str) -> None:
+    def __init__(
+        self, name: str, height: float, age_days: int, color: str
+    ) -> None:
         super().__init__(name, height, age_days)
         self.color = color
         self.bloomed = False
@@ -113,7 +115,7 @@ class Vegetable(Plant):
         print(f" Nutritional value: {self.nutritional_value:.0f}")
 
 
-def ft_plant_types() -> None:
+def main() -> None:
     flower = Flower("Rose", 15.0, 10, "red")
     tree = Tree("Oak", 200.0, 365, 5.0)
     vegetable = Vegetable("Tomato", 5.0, 10, "April", 2.1)
@@ -141,4 +143,4 @@ def ft_plant_types() -> None:
 
 
 if __name__ == "__main__":
-    ft_plant_types()
+    main()

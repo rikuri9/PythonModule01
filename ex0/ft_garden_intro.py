@@ -1,4 +1,4 @@
-def ft_garden_intro() -> None:
+def main() -> None:
     name = "Rose"
     height = 25
     age = 30
@@ -12,4 +12,4 @@ def ft_garden_intro() -> None:
 
 
 if __name__ == "__main__":
-    ft_garden_intro()
+    main()

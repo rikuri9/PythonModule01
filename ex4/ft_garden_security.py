@@ -51,7 +51,7 @@ class Plant:
         self._age_days += 1
 
 
-def ft_garden_security():
+def main() -> None:
     rose = Plant("Rose", 15.0, 10)
 
     print("=== Garden Security System ===")
@@ -72,4 +72,4 @@ def ft_garden_security():
 
 
 if __name__ == "__main__":
-    ft_garden_security()
+    main()

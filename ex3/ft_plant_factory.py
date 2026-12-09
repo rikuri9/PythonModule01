@@ -15,7 +15,7 @@ class Plant:
         self.age_days += 1
 
 
-def ft_plant_factory() -> None:
+def main() -> None:
     plants = [
         Plant("Rose", 25.0, 30),
         Plant("Oak", 200.0, 365),
@@ -31,4 +31,4 @@ def ft_plant_factory() -> None:
 
 
 if __name__ == "__main__":
-    ft_plant_factory()
+    main()

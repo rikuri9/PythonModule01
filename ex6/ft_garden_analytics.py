@@ -16,9 +16,9 @@ class Plant:
 
         def display(self) -> None:
             print(f"Stats: {self._grow_count} grow,"
-                  f"{self._age_count} age,"
+                  f" {self._age_count} age,"
                   f" {self._show_count} show")
-  
+
     def __init__(
         self, name: str, height: float, age_days: int, grow_rate: float = 0.8
     ) -> None:
@@ -92,7 +92,8 @@ class Flower(Plant):
         height: float,
         age_days: int,
         color: str,
-        grow_rate: float = 0.8) -> None:
+        grow_rate: float = 0.8
+    ) -> None:
         super().__init__(name, height, age_days, grow_rate)
         self.color = color
         self.bloomed = False
@@ -110,13 +111,27 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+    class _TreeStats(Plant._Stats):
+        def __init__(self) -> None:
+            super().__init__()
+            self._shade_count = 0
+
+        def add_shade(self) -> None:
+            self._shade_count += 1
+
+        def display(self) -> None:
+            super().display()
+            print(f" {self._shade_count} shade")
+
     def __init__(
         self, name: str, height: float, age_days: int, trunk_diameter: float
     ) -> None:
         super().__init__(name, height, age_days)
         self.trunk_diameter = trunk_diameter
+        self._stats: Tree._TreeStats = Tree._TreeStats()
 
     def produce_shade(self) -> None:
+        self._stats.add_shade()
         print(f"Tree {self.name} now produces a shade of "
               f"{self._height}cm long and {self.trunk_diameter}cm wide.")
 
@@ -154,73 +169,77 @@ class Vegetable(Plant):
 
 class Seed(Flower):
     def __init__(
-        self, name: str, height: float, age_days: int, color: str
+        self,
+        name: str,
+        height: float,
+        age_days: int,
+        color: str,
+        grow_rate: float = 0.8
     ) -> None:
-        super().__init__(name, height, age_days, color)
+        super().__init__(name, height, age_days, color, grow_rate)
         self._seed = 0
 
     def bloom(self, seed: int = 42) -> None:
         super().bloom()
         self._seed = seed
-    
+
     def show(self) -> None:
         super().show()
-        print(f"Seeds: {self._seed}")
+        print(f" Seeds: {self._seed}")
 
 
-def show_stats(self) -> None:
-    self._stats.display()
+def show_stats(plant: Plant) -> None:
+    print(f"[statistics for {plant.name}]")
+    plant._stats.display()
 
 
-def ft_garden_analytics():
+def main() -> None:
     flower = Flower("Rose", 15.0, 10, "red", 8.0)
     tree = Tree("Oak", 200.0, 365, 5.0)
-    seed = Seed("Sunflower", 80.0, 45, "yellow")
+    seed = Seed("Sunflower", 80.0, 45, "yellow", 1.5)
+    anonymous = Plant.anonymous()
 
     print("=== Garden statistics ===")
     print("=== Check year-old")
     for days in [30, 400]:
-        print(f"Is {days} days more than a year? -> {Plant.is_older_than_year(days)}")
+        print(f"Is {days} days more than a year? -> "
+              f"{Plant.is_older_than_year(days)}")
     print()
 
     print("=== Flower")
     flower.show()
     flower.bloom()
-    print("[statistics for Rose]")
-    flower._stats.display()
+    show_stats(flower)
     print("[asking the rose to grow and bloom]")
     flower.grow()
     flower.show()
     flower.bloom()
-    print("[statistics for Rose]")
-    flower._stats.display()
+    show_stats(flower)
     print()
 
     print("=== Tree")
     tree.show()
-    print("[statistics for Oak]")
-    tree._stats.display()
-    print(f" {tree.shade_count()} shade")
+    show_stats(tree)
     print("[asking the oak to produce shade]")
     tree.produce_shade()
-    print("[statistics for Oak]")
-    tree._stats.display()
-    print(f" {tree.shade_count} shade")
+    show_stats(tree)
     print()
 
     print("=== Seed")
     seed.show()
     seed.bloom()
-    print(f" Seeds: {seed}")
     print("[make sunflower grow, age and bloom]")
+    seed.grow(20)
+    seed.age(20)
     seed.show()
     seed.bloom()
-    print("[statistics for Sunflower]")
-    seed._stats.display()
+    show_stats(seed)
     print()
 
     print("=== Anonymous")
+    anonymous.show()
+    show_stats(anonymous)
 
 
 if __name__ == "__main__":
-    ft_garden_analytics()
+    main()

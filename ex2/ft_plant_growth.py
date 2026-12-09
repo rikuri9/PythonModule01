@@ -15,7 +15,7 @@ class Plant:
         self.age_days += 1
 
 
-def ft_plant_growth() -> None:
+def main() -> None:
     rose = Plant("Rose", 25.0, 30)
     initial_height = rose.height
 
@@ -30,4 +30,4 @@ def ft_plant_growth() -> None:
 
 
 if __name__ == "__main__":
-    ft_plant_growth()
+    main()
